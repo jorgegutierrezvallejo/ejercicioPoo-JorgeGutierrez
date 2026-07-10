@@ -15,6 +15,15 @@ function Libro(titulo, autor, genero, editorial) {
       console.log("El libro '" + this.titulo + "' ya está prestado.");
     }
  };
+
+ this.devolver = function() {
+  if (this.prestado === true) {
+    this.prestado = false;
+    console.log("El libro '" + this.titulo + "' fue devuelto correctamente.");
+  } else {
+    console.log("El libro '" + this.titulo + "' no estaba prestado.");
+  }
+};
 }
 
 const libro1 = new Libro(
@@ -51,5 +60,9 @@ console.log(libro3);
 console.log(libro4);
 
 libro2.prestar();
+libro2.prestar();
+
+libro2.devolver();
+libro2.devolver();
 
 console.log(libro2);
